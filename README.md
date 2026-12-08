@@ -70,6 +70,22 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to test out the app.
 
+## Testing
+
+To run the modules automated unit tests you can use fhe following commands:
+
+| Command                   | Description                  |
+| --------------------------| ---------------------------- |
+| `npm test`                | Run unit tests in watch mode |
+| `npm run test:run`        | Run all unit tests once          |
+| `npm run test:run testName`        | Run specific unit tests once          |
+
+The following tests are included:
+
+| Test              | Description                                   | Notes |
+| -------------------- | --------------------------------------------- | ------------- |
+| `glyphalyze.smoke.test.ts`    | Test of the main dependent module | - Creates a instance of the module this app depends heavily on and runs one of the featured functions to test that it works. |
+
 ## Project Structure
 
 ```text
