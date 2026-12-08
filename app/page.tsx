@@ -8,7 +8,13 @@ export default function Home() {
 
   return (
     <div className="flex flex-col gap-6">
-      <Image src="/web-content-optimizer-logo.jpg" width={200} height={400} alt="Web Content Optimizer logo" />
+      <Image 
+        src="/web-content-optimizer-logo.jpg"
+        alt="Web Content Optimizer logo"
+        width={240}
+        height={150}
+        loading="eager"
+      />
 
       <h1 className="text-3xl font-bold">Web Content Optimizer</h1>
       <p>This app helps you optimize images and text for different web usage. You can:</p>
