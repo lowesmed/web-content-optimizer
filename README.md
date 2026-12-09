@@ -10,7 +10,7 @@ Web Content Optimizer makes it easy for you to turn images and text into web-rea
 
 #### Images
 
-- R1.1 Select a JPEG image from a valid url
+- R1.1 Select a JPEG image from a url
 - R1.2 Choose a max file size of the compressed image
 - R1.3 Choose name of the output image
 - R1.4 Get a message if the image couldn't be compressed
@@ -72,19 +72,26 @@ Open [http://localhost:3000](http://localhost:3000) with your browser to test ou
 
 ## Testing
 
-To run the modules automated unit tests you can use fhe following commands:
+### Scripts
 
-| Command                   | Description                  |
-| --------------------------| ---------------------------- |
-| `npm test`                | Run unit tests in watch mode |
-| `npm run test:run`        | Run all unit tests once          |
-| `npm run test:run testName`        | Run specific unit tests once          |
+To run the apps automated unit tests you can use fhe following commands:
 
-The following tests are included:
+| Command                     | Description                  |
+| --------------------------- | ---------------------------- |
+| `npm test`                  | Run all unit tests once      |
+| `npm run test:run testName` | Run specific unit tests once |
+| `npm run test:watch`        | Run unit tests in watch mode |
 
-| Test              | Description                                   | Notes |
-| -------------------- | --------------------------------------------- | ------------- |
-| `glyphalyze.smoke.test.ts`    | Test of the main dependent module | - Creates a instance of the module this app depends heavily on and runs one of the featured functions to test that it works. |
+### Included tests
+
+| Test                       | Description                       | Notes                                                                                                                        |
+| -------------------------- | --------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| `glyphalyze.smoke.test.ts` | Test of the main dependent module | - Creates a instance of the module this app depends heavily on and runs one of the featured functions to test that it works. |
+| `ImageController.test.ts`  |                                   | Indirectly also tests ImageUrlValidator                                                                                      |
+
+### Results
+
+Testing results are described in [TEST_REPORT.md](./TEST_REPORT.md).
 
 ## Project Structure
 

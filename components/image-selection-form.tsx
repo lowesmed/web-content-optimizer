@@ -68,7 +68,11 @@ export default function ImageSelectionForm() {
         <button className="p-2 bg-green-600 text-white font-bold rounded-full cursor-pointer" type="submit">
           Optimize
         </button>
-        {error && <p role="alert">{error}</p>}
+        {error && (
+          <p role="alert" className="text-orange-700">
+            {error}
+          </p>
+        )}
         {resultUrl && (
           <div>
             <Image src={resultUrl} width={1200} height={1200} alt="Result of compressed image" />

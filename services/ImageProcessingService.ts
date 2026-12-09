@@ -13,7 +13,7 @@ export class ImageProcessingService {
     try {
       await optiPic.load(imageUrl)
     } catch {
-      throw new InvalidInputError(`Can't load a JPEG image from the URL.`)
+      throw new InvalidInputError(`Please enter a valid URL to a JPG/JPEG image.`)
     }
   }
 }
