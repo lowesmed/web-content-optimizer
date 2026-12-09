@@ -3,8 +3,10 @@
 import Image from 'next/image'
 import { useState } from 'react'
 import ImageMaxSizeInput from '@/components/image-max-size-input'
+import VariantSelection, { type CompressionMode } from '@/components/variant-selection'
 
 export default function ImageSelectionForm() {
+  const [mode, setMode] = useState<CompressionMode>('single')
   const [imageUrlInputValue, setImageUrlInputValue] = useState('')
   const [imageMaxSizeValue, setImageMaxSizeValue] = useState('400')
 
@@ -64,7 +66,8 @@ export default function ImageSelectionForm() {
             onChange={(event) => setImageUrlInputValue(event.target.value)}
           />
         </div>
-        <ImageMaxSizeInput value={imageMaxSizeValue} onValueChange={setImageMaxSizeValue} />
+        <VariantSelection value={mode} onValueChange={setMode} />
+        {mode === 'single' && <ImageMaxSizeInput value={imageMaxSizeValue} onValueChange={setImageMaxSizeValue} />}
         <button className="p-2 bg-green-600 text-white font-bold rounded-full cursor-pointer" type="submit">
           Optimize
         </button>
