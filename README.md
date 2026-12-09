@@ -12,10 +12,10 @@ Web Content Optimizer makes it easy for you to turn images and text into web-rea
 
 - R1.1 Select a JPEG image from a url
 - R1.2 Choose a max file size of the compressed image
-- R1.3 Choose name of the output image
+- R1.3 Be able to download the compressed image
 - R1.4 Get a message if the image couldn't be compressed
 - R1.5 Generate 3 variants of the image with different widths
-- R1.6 Download the compressed images
+- R1.6 Download the compressed image variants
 
 #### Text
 
@@ -87,6 +87,7 @@ To run the apps automated unit tests you can use fhe following commands:
 | Test                       | Description                       | Notes                                                                                                                        |
 | -------------------------- | --------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
 | `glyphalyze.smoke.test.ts` | Test of the main dependent module | - Creates a instance of the module this app depends heavily on and runs one of the featured functions to test that it works. |
+| `ImageProcessingService.test.ts` | Test of the class integrating with Optipic | - Some tests might are slower since they test compression. [Picsum photos](https://picsum.photos) are used as for image URL, test might fail if this resource is not available. |
 | `ImageController.test.ts`  |                                   | Indirectly also tests ImageUrlValidator                                                                                      |
 
 ### Results
