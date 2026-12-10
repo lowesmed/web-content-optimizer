@@ -11,11 +11,17 @@ export default function OptimizeResult({ result }: Props) {
 
   if (result.type === 'single')
     return (
-      <div>
+      <div className="flex flex-col gap-6">
         <Image src={result.url} width={1200} height={1200} alt="Result of compressed image" />
-        <a href={result.url} download="compressed.jpg">
-          Download
-        </a>
+        <div className="flex justify-left">
+          <a
+            href={result.url}
+            download="compressed.jpg"
+            className="p-3 bg-orange-400 text-white font-bold rounded-full cursor-pointer"
+          >
+            Download
+          </a>
+        </div>
       </div>
     )
 
@@ -29,7 +35,7 @@ export default function OptimizeResult({ result }: Props) {
             </div>
           ))}
         </div>
-        <div className="flex justify-center">
+        <div className="flex justify-left">
           <button
             type="button"
             onClick={() => downloadAll(result.urls)}

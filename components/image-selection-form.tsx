@@ -5,18 +5,19 @@ import ImageMaxSizeInput from '@/components/image-max-size-input'
 import VariantSelection, { type CompressionMode } from '@/components/variant-selection'
 import VariantsSettings from '@/components/variants-settings'
 import OptimizeResult, { type Result } from './optimize-result'
+import ImageUrlInput from './image-url-input'
 
 export default function ImageSelectionForm() {
   const [mode, setMode] = useState<CompressionMode>('single')
-  const [imageUrlInputValue, setImageUrlInputValue] = useState('')
+  const [imageUrl, setImageUrl] = useState('')
   const [maxSize, setMaxSize] = useState('400')
   const [result, setResult] = useState<Result | null>(null)
 
   const endpoint = mode === 'single' ? '/api/optimize-image' : '/api/optimize-variants'
   const body =
     mode === 'single'
-      ? JSON.stringify({ imageUrl: imageUrlInputValue, maxSize: Number(maxSize) })
-      : JSON.stringify({ imageUrl: imageUrlInputValue })
+      ? JSON.stringify({ imageUrl: imageUrl, maxSize: Number(maxSize) })
+      : JSON.stringify({ imageUrl: imageUrl })
 
   /**
    * Input values are sent to the API for image processing. The response is converted to a Blob URL needed for displaying the processed image.
@@ -55,30 +56,15 @@ export default function ImageSelectionForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit}>
-      <div className="flex flex-col gap-8">
-        <div className="flex flex-col gap-3">
-          <h3 className="font-bold">Image URL</h3>
-          <p>Enter a URL to an image. The image must be in jpg/jpeg format.</p>
-          <input
-            type="text"
-            name="imageUrl"
-            id="imageUrl"
-            placeholder="https://..."
-            autoComplete="off"
-            value={imageUrlInputValue}
-            className="py-2 px-4 rounded-full border border-solid  transition-colors hover:b"
-            onChange={(event) => setImageUrlInputValue(event.target.value)}
-          />
-        </div>
-        <VariantSelection value={mode} onValueChange={setMode} />
-        {mode === 'single' && <ImageMaxSizeInput value={maxSize} onValueChange={setMaxSize} />}
-        {mode === 'variants' && <VariantsSettings />}
-        <button className="p-2 bg-green-600 text-white font-bold rounded-full cursor-pointer" type="submit">
-          Optimize
-        </button>
-        <OptimizeResult result={result} />
-      </div>
+    <form onSubmit={handleSubmit} className="flex flex-col gap-6">
+      <ImageUrlInput value={imageUrl} onChange={setImageUrl} />
+      <VariantSelection value={mode} onValueChange={setMode} />
+      {mode === 'single' && <ImageMaxSizeInput value={maxSize} onValueChange={setMaxSize} />}
+      {mode === 'variants' && <VariantsSettings />}
+      <button className="p-2 bg-green-600 text-white font-bold rounded-full cursor-pointer" type="submit">
+        Optimize
+      </button>
+      <OptimizeResult result={result} />
     </form>
   )
 }
