@@ -14,25 +14,59 @@ export class ImageController {
    * @param request - POST request with the JSON body `{ "imageUrl": "https://..." }`
    * @returns The compressed JPEG (200), or JSON `{ error }` with status 400 for invalid input and 500 for unexpected errors
    */
-  async handle(request: Request): Promise<Response> {
+  async handleSingle(request: Request): Promise<Response> {
     try {
-      const body = await this.readJsonBody(request)
-      const imageUrl = this.parseImageUrl(body)
-      const imageMaxSize = this.parseMaxSize(body)
-
-      const validUrl = this.urlValidator.validate(imageUrl)
-      const output = await this.imageProcessor.createVariant(validUrl, imageMaxSize)
-
-      return new Response(new Uint8Array(output), {
-        headers: { 'Content-Type': 'image/jpeg' },
-      })
+      return await this.optimizeSingle(request)
     } catch (error) {
-      if (error instanceof InvalidInputError) {
-        return Response.json({ error: error.message }, { status: 400 })
-      }
-      console.error(error)
-      return Response.json({ error: 'Internal error' }, { status: 500 })
+      return this.errorResponse(error)
     }
+  }
+
+  /**
+   * Prepare a HTTP response containing a compressed image.
+   *
+   * @param request - POST request with the JSON body `{ "imageUrl": "https://..." }`
+   * @returns The compressed JPEG (200), or JSON `{ error }` with status 400 for invalid input and 500 for unexpected errors
+   */
+  async handleVariants(request: Request): Promise<Response> {
+    try {
+      return await this.optimizeVariants(request)
+    } catch (error) {
+      return this.errorResponse(error)
+    }
+  }
+
+  private async optimizeSingle(request: Request): Promise<Response> {
+    const body = await this.readJsonBody(request)
+    const imageUrl = this.parseImageUrl(body)
+    const imageMaxSize = this.parseMaxSize(body)
+
+    const validUrl = this.urlValidator.validate(imageUrl)
+    const output = await this.imageProcessor.createVariant(validUrl, imageMaxSize)
+
+    return new Response(new Uint8Array(output), {
+      headers: { 'Content-Type': 'image/jpeg' },
+    })
+  }
+
+  private async optimizeVariants(request: Request): Promise<Response> {
+    const body = await this.readJsonBody(request)
+    const imageUrl = this.parseImageUrl(body)
+
+    const validUrl = this.urlValidator.validate(imageUrl)
+    const buffers = await this.imageProcessor.createVariants(validUrl)
+
+    const images = buffers.map((buffer) => buffer.toString('base64'))
+
+    return Response.json({ images })
+  }
+
+  private errorResponse(error: unknown): Response {
+    if (error instanceof InvalidInputError) {
+      return Response.json({ error: error.message }, { status: 400 })
+    }
+    console.error(error)
+    return Response.json({ error: 'Internal error' }, { status: 500 })
   }
 
   private async readJsonBody(request: Request): Promise<Record<string, unknown>> {

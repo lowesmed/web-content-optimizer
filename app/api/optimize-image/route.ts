@@ -5,5 +5,5 @@ import { ImageUrlValidator } from '@/services/ImageUrlValidator'
 const controller = new ImageController(new ImageUrlValidator(), new ImageProcessingService())
 
 export async function POST(request: Request) {
-  return controller.handle(request)
+  return controller.handleSingle(request)
 }

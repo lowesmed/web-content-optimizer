@@ -84,11 +84,11 @@ To run the apps automated unit tests you can use fhe following commands:
 
 ### Included tests
 
-| Test                       | Description                       | Notes                                                                                                                        |
-| -------------------------- | --------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
-| `glyphalyze.smoke.test.ts` | Test of the main dependent module | - Creates a instance of the module this app depends heavily on and runs one of the featured functions to test that it works. |
+| Test                             | Description                                | Notes                                                                                                                                                                           |
+| -------------------------------- | ------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `glyphalyze.smoke.test.ts`       | Test of the main dependent module          | - Creates a instance of the module this app depends heavily on and runs one of the featured functions to test that it works.                                                    |
 | `ImageProcessingService.test.ts` | Test of the class integrating with Optipic | - Some tests might are slower since they test compression. [Picsum photos](https://picsum.photos) are used as for image URL, test might fail if this resource is not available. |
-| `ImageController.test.ts`  |                                   | Indirectly also tests ImageUrlValidator                                                                                      |
+| `ImageController.test.ts`        |                                            | Indirectly also tests ImageUrlValidator                                                                                                                                         |
 
 ### Results
 

@@ -9,10 +9,17 @@ import VariantsSettings from '@/components/variants-settings'
 export default function ImageSelectionForm() {
   const [mode, setMode] = useState<CompressionMode>('single')
   const [imageUrlInputValue, setImageUrlInputValue] = useState('')
-  const [imageMaxSizeValue, setImageMaxSizeValue] = useState('400')
-
+  const [maxSize, setMaxSize] = useState('400')
   const [resultUrl, setResultUrl] = useState<string | null>(null)
+  const [variantUrls, setVariantUrls] = useState<string[] | null>(null)
   const [error, setError] = useState<string | null>(null)
+
+  const endpoint = mode === 'single'
+    ? '/api/optimize-image'
+    : '/api/optimize-variants'
+  const body = mode === 'single'
+    ? JSON.stringify({imageUrl: imageUrlInputValue, maxSize: Number(maxSize)})
+    : JSON.stringify({imageUrl: imageUrlInputValue})
 
   /**
    * Input values are sent to the API for image processing. The response is converted to a Blob URL needed for displaying the processed image.
@@ -24,15 +31,12 @@ export default function ImageSelectionForm() {
     event.preventDefault()
 
     try {
-      const response = await fetch('/api/optimize-image', {
+      const response = await fetch(endpoint, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
         },
-        body: JSON.stringify({
-          imageUrl: imageUrlInputValue,
-          maxSize: Number(imageMaxSizeValue),
-        }),
+        body: body,
       })
 
       if (!response.ok) {
@@ -43,7 +47,13 @@ export default function ImageSelectionForm() {
       }
 
       setError(null)
-      setResultUrl(URL.createObjectURL(await response.blob()))
+
+      if (mode === 'single') {
+        setResultUrl(URL.createObjectURL(await response.blob()))
+      } else {
+        const data = await response.json()
+        setVariantUrls(data.images.map((base64: string) => `data:image/jpeg;base64,${base64}`))
+      }
     } catch {
       setResultUrl(null)
       setError('Could not reach the server. Check your connection and try again.')
@@ -68,7 +78,7 @@ export default function ImageSelectionForm() {
           />
         </div>
         <VariantSelection value={mode} onValueChange={setMode} />
-        {mode === 'single' && <ImageMaxSizeInput value={imageMaxSizeValue} onValueChange={setImageMaxSizeValue} />}
+        {mode === 'single' && <ImageMaxSizeInput value={maxSize} onValueChange={setMaxSize} />}
         {mode === 'variants' && <VariantsSettings />}
         <button className="p-2 bg-green-600 text-white font-bold rounded-full cursor-pointer" type="submit">
           Optimize
@@ -86,6 +96,11 @@ export default function ImageSelectionForm() {
             </a>
           </div>
         )}
+        {variantUrls?.map((url, index) => (
+          <div key={url}>
+            <p>{index}</p>
+          </div>
+        ))}
       </div>
     </form>
   )
