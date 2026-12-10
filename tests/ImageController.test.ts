@@ -29,7 +29,7 @@ describe('Image Controller tests', () => {
 
     const imageController = new ImageController(fakeImageUrlValidator, fakeImageProcessingService)
 
-    await imageController.handle(req)
+    await imageController.handleSingle(req)
 
     expect(fakeImageUrlValidator.validate).toHaveBeenCalled()
   })

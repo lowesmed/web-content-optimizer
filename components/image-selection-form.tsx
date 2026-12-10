@@ -1,25 +1,22 @@
 'use client'
 
-import Image from 'next/image'
 import { useState } from 'react'
 import ImageMaxSizeInput from '@/components/image-max-size-input'
 import VariantSelection, { type CompressionMode } from '@/components/variant-selection'
 import VariantsSettings from '@/components/variants-settings'
+import OptimizeResult, { type Result } from './optimize-result'
 
 export default function ImageSelectionForm() {
   const [mode, setMode] = useState<CompressionMode>('single')
   const [imageUrlInputValue, setImageUrlInputValue] = useState('')
   const [maxSize, setMaxSize] = useState('400')
-  const [resultUrl, setResultUrl] = useState<string | null>(null)
-  const [variantUrls, setVariantUrls] = useState<string[] | null>(null)
-  const [error, setError] = useState<string | null>(null)
+  const [result, setResult] = useState<Result | null>(null)
 
-  const endpoint = mode === 'single'
-    ? '/api/optimize-image'
-    : '/api/optimize-variants'
-  const body = mode === 'single'
-    ? JSON.stringify({imageUrl: imageUrlInputValue, maxSize: Number(maxSize)})
-    : JSON.stringify({imageUrl: imageUrlInputValue})
+  const endpoint = mode === 'single' ? '/api/optimize-image' : '/api/optimize-variants'
+  const body =
+    mode === 'single'
+      ? JSON.stringify({ imageUrl: imageUrlInputValue, maxSize: Number(maxSize) })
+      : JSON.stringify({ imageUrl: imageUrlInputValue })
 
   /**
    * Input values are sent to the API for image processing. The response is converted to a Blob URL needed for displaying the processed image.
@@ -29,6 +26,7 @@ export default function ImageSelectionForm() {
    */
   async function handleSubmit(event: React.SubmitEvent<HTMLFormElement>) {
     event.preventDefault()
+    setResult(null)
 
     try {
       const response = await fetch(endpoint, {
@@ -41,22 +39,18 @@ export default function ImageSelectionForm() {
 
       if (!response.ok) {
         const data = await response.json()
-        setResultUrl(null)
-        setError(data.error)
+        setResult({ type: 'error', message: data.error })
         return
       }
 
-      setError(null)
-
       if (mode === 'single') {
-        setResultUrl(URL.createObjectURL(await response.blob()))
+        setResult({ type: 'single', url: URL.createObjectURL(await response.blob()) })
       } else {
         const data = await response.json()
-        setVariantUrls(data.images.map((base64: string) => `data:image/jpeg;base64,${base64}`))
+        setResult({ type: 'variants', urls: data.images.map((base64: string) => `data:image/jpeg;base64,${base64}`) })
       }
     } catch {
-      setResultUrl(null)
-      setError('Could not reach the server. Check your connection and try again.')
+      setResult({ type: 'error', message: 'Could not reach the server. Check your connection and try again.' })
     }
   }
 
@@ -83,24 +77,7 @@ export default function ImageSelectionForm() {
         <button className="p-2 bg-green-600 text-white font-bold rounded-full cursor-pointer" type="submit">
           Optimize
         </button>
-        {error && (
-          <p role="alert" className="text-orange-700">
-            {error}
-          </p>
-        )}
-        {resultUrl && (
-          <div>
-            <Image src={resultUrl} width={1200} height={1200} alt="Result of compressed image" />
-            <a href={resultUrl} download="compressed.jpg">
-              Download
-            </a>
-          </div>
-        )}
-        {variantUrls?.map((url, index) => (
-          <div key={url}>
-            <p>{index}</p>
-          </div>
-        ))}
+        <OptimizeResult result={result} />
       </div>
     </form>
   )
