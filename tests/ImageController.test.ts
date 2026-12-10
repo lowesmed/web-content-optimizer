@@ -2,6 +2,7 @@ import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { ImageController } from '@/controllers/ImageController'
 import { ImageUrlValidator } from '@/services/ImageUrlValidator'
 import { ImageProcessingService } from '@/services/ImageProcessingService'
+import { InvalidInputError } from '@/domain/InvalidInputError'
 
 vi.mock(import('@/services/ImageUrlValidator'))
 vi.mock(import('@/services/ImageProcessingService'))
@@ -21,7 +22,7 @@ describe('Image Controller tests', () => {
   const fakeImageUrlValidator = new ImageUrlValidator()
   const fakeImageProcessingService = new ImageProcessingService()
   const imageController = new ImageController(fakeImageUrlValidator, fakeImageProcessingService)
-  
+
   beforeEach(() => {
     vi.resetAllMocks()
     vi.mocked(fakeImageUrlValidator.validate).mockImplementation((url) => url)
@@ -37,6 +38,17 @@ describe('Image Controller tests', () => {
     expect(fakeImageProcessingService.createVariant).toHaveBeenCalledWith(TEST_URL, 200)
   })
 
+  it('returns 400 with the message when the image cannot be loaded (R1.4)', async () => {
+    vi.mocked(fakeImageProcessingService.createVariant).mockRejectedValue(
+      new InvalidInputError('Please enter a valid URL to a JPG/JPEG image.')
+    )
+
+    const response = await imageController.handleSingle(makeRequest({ imageUrl: TEST_URL, maxSize: 200 }))
+
+    expect(response.status).toBe(400)
+    expect(await response.json()).toEqual({ error: 'Please enter a valid URL to a JPG/JPEG image.' })
+  })
+
   it('returns 400 when maxSize is not a number (R1.2, R1.4)', async () => {
     const response = await imageController.handleSingle(makeRequest({ imageUrl: TEST_URL, maxSize: '200' }))
 
@@ -46,7 +58,6 @@ describe('Image Controller tests', () => {
 
   it('returns three image variants as base64 strings (R1.5, R1.6)', async () => {
     const buffers = [Buffer.from('a'), Buffer.from('b'), Buffer.from('c')]
-
     vi.mocked(fakeImageProcessingService.createVariants).mockResolvedValue(buffers)
 
     const response = await imageController.handleVariants(makeRequest({ imageUrl: TEST_URL }))

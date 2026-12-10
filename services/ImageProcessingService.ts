@@ -3,11 +3,12 @@ import { InvalidInputError } from '@/domain/InvalidInputError'
 
 export class ImageProcessingService {
   /**
-   * Use OptiPic module to create a compressed image.
+   * Compresses an image to at most `maxSize` KB.
    *
-   * @param imageUrl - Url to image
-   * @param maxSize - Max size of compressed image in KB
-   * @returns Image buffer
+   * @param imageUrl - URL of the JPEG image to compress
+   * @param maxSize - Maximum size of the compressed image in KB
+   * @returns The compressed JPEG
+   * @throws {InvalidInputError} If the image cannot be loaded from `imageUrl`
    */
   async createVariant(imageUrl: string, maxSize: number): Promise<Buffer> {
     const optiPic = new OptiPic()
@@ -17,10 +18,11 @@ export class ImageProcessingService {
   }
 
   /**
-   * Use OptiPic module to create multiple compressed images.
+   * Compresses an image into several variants.
    *
-   * @param imageUrl - Url to image
-   * @returns An array of image buffer
+   * @param imageUrl - URL of the JPEG image to compress
+   * @returns The compressed JPEGs, one buffer per variant
+   * @throws {InvalidInputError} If the image cannot be loaded from `imageUrl`
    */
   async createVariants(imageUrl: string): Promise<Buffer[]> {
     const optiPic = new OptiPic()
@@ -33,7 +35,7 @@ export class ImageProcessingService {
     try {
       await optiPic.load(imageUrl)
     } catch {
-      throw new InvalidInputError(`Please enter a valid URL to a JPG/JPEG image.`)
+      throw new InvalidInputError('Please enter a valid URL to a JPG/JPEG image.')
     }
   }
 }

@@ -11,6 +11,12 @@ export interface LengthCheck {
 export class TextLengthChecker {
   constructor(private readonly textKind: TextKind) {}
 
+  /**
+   * Counts the character in `text` and compares them with the limits of the text kind.
+   *
+   * @param text - The text to check
+   * @returns The character count and whether it is too short, too long, or ok
+   */
   check(text: string): LengthCheck {
     const characters = new TextCounter(text).countCharacters()
 

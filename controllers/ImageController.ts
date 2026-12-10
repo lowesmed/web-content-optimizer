@@ -9,10 +9,10 @@ export class ImageController {
   ) {}
 
   /**
-   * Prepare a HTTP response containing a compressed image.
+   * Compresses one image to at most `maxSize` KB.
    *
-   * @param request - POST request with the JSON body `{ "imageUrl": "https://..." }`
-   * @returns The compressed JPEG (200), or JSON `{ error }` with status 400 for invalid input and 500 for unexpected errors
+   * @param request - POST request with the JSON body `{ "imageUrl": "https://...", "maxSize": 200 }`
+   * @returns The compressed image as `image/jpeg` or JSON `{ error: "message" }`
    */
   async handleSingle(request: Request): Promise<Response> {
     try {
@@ -23,10 +23,10 @@ export class ImageController {
   }
 
   /**
-   * Prepare a HTTP response containing a compressed image.
+   * Compresses one image into three variants.
    *
    * @param request - POST request with the JSON body `{ "imageUrl": "https://..." }`
-   * @returns The compressed JPEG (200), or JSON `{ error }` with status 400 for invalid input and 500 for unexpected errors
+   * @returns `{ images }` with base64-encoded JPEGs, or JSON `{ error: "message" }`
    */
   async handleVariants(request: Request): Promise<Response> {
     try {
@@ -81,11 +81,6 @@ export class ImageController {
     return (body ?? {}) as Record<string, unknown>
   }
 
-  /**
-   * Extract image URL from the JSON body.
-   *
-   * @returns The image URL as a string.
-   */
   private parseImageUrl(body: Record<string, unknown>): string {
     const { imageUrl } = body
 
@@ -96,11 +91,6 @@ export class ImageController {
     return imageUrl
   }
 
-  /**
-   * Extract image max size from the JSON body and turn it to a number.
-   *
-   * @returns The image URL as a string.
-   */
   private parseMaxSize(body: Record<string, unknown>): number {
     const { maxSize } = body
 
