@@ -16,6 +16,12 @@ export class ImageProcessingService {
     return optiPic.compressToBuffer({ maxSizeKB: maxSize })
   }
 
+  /**
+   * Use OptiPic module to create multiple compressed images.
+   *
+   * @param imageUrl - Url to image
+   * @returns An array of image buffer
+   */
   async createVariants(imageUrl: string): Promise<Buffer[]> {
     const optiPic = new OptiPic()
     await this.load(optiPic, imageUrl)

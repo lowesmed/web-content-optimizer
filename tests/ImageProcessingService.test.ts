@@ -1,5 +1,12 @@
 import { ImageProcessingService } from '@/services/ImageProcessingService'
-import { describe, it, expect } from 'vitest'
+import { describe, it, expect, vi } from 'vitest'
+
+const load = vi.fn()
+const compressToBuffer = vi.fn()
+
+vi.mock('optipic', () => ({
+  OptiPic: vi.fn(() => ({ load, compressToBuffer })),
+}))
 
 describe('Image Processing Service tests', () => {
   const invalidUrl = 'htt:/badurl.com/image.jpg'
