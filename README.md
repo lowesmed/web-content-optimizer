@@ -32,6 +32,7 @@ Web Content Optimizer makes it easy for you to turn images and text into web-rea
 
 - [Features](#features)
 - [Getting Started](#getting-started)
+- [Testing](#testing)
 - [Project structure](#project-structure)
 - [License & Author](#license--author)
 
@@ -41,12 +42,14 @@ Web Content Optimizer makes it easy for you to turn images and text into web-rea
 
 - **Image URL** Load a JPEG from an URL.
 - **Size limit:** Choose a maximum file size between 60-800 KB (default 400KB).
-- **Download:** Download the compress images.
+- **Variants:** Generate 3 compressed variants of the image with different widths.
+- **Download:** Download the compressed image or variants.
+- **Error message:** Get a message if the image couldn't be compressed.
 
 ### Text
 
-- **Meta title, meta description and H1 heading:** Live feedback on length.
-- **Page title check:** Checks that the page title occurs in the H1 heading.
+- **Meta title, meta description and H1 heading:** Live feedback on length (too short/ok/too long).
+- **Page title check:** Checks whether the page title occurs in the H1 heading once, never or more than once.
 
 ## Getting Started
 
@@ -56,9 +59,15 @@ Web Content Optimizer makes it easy for you to turn images and text into web-rea
 
 ### Installation
 
+Clone the repository and install the dependencies:
+
 ```bash
+git clone https://github.com/lowesmed/web-content-optimizer.git
+cd web-content-optimizer
 npm install
 ```
+
+The modules `glyphalyze` and `optipic` are installed from GitHub, so an internet connection is required.
 
 ### Run the app
 
@@ -70,6 +79,13 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to test out the app.
 
+To run a production build:
+
+```bash
+npm run build
+npm start
+```
+
 ## Testing
 
 ### Scripts
@@ -78,17 +94,22 @@ To run the apps automated unit tests you can use fhe following commands:
 
 | Command                     | Description                  |
 | --------------------------- | ---------------------------- |
-| `npm test`                  | Run all unit tests once      |
+| `npm run test`              | Run all unit tests once      |
 | `npm run test:run testName` | Run specific unit tests once |
 | `npm run test:watch`        | Run unit tests in watch mode |
 
 ### Included tests
 
-| Test                             | Description                                | Notes                                                                                                                                                                           |
-| -------------------------------- | ------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `glyphalyze.smoke.test.ts`       | Test of the main dependent module          | - Creates a instance of the module this app depends heavily on and runs one of the featured functions to test that it works.                                                    |
-| `ImageProcessingService.test.ts` | Test of the class integrating with Optipic | - Some tests might are slower since they test compression. [Picsum photos](https://picsum.photos) are used as for image URL, test might fail if this resource is not available. |
-| `ImageController.test.ts`        |                                            | Indirectly also tests ImageUrlValidator                                                                                                                                         |
+| Test                             | Description                                    | Notes                                                                                                                                                                               |
+| -------------------------------- | ---------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `glyphalyze.smoke.test.ts`       | Test of the main dependent module              | - Creates an instance of the module this app depends heavily on and runs one of the featured functions to test that it works.                                                       |
+| `ImageProcessingService.test.ts` | Test of the class integrating with Optipic     | - Integration tests using real compression, so they are slower. [Picsum photos](https://picsum.photos) is used as image URL, so tests might fail if this resource is not available. |
+| `ImageController.test.ts`        | Test of the controller handling HTTP requests  | - Unit tests where the validator and the image processing service are mocked.                                                                                                       |
+| `ImageUrlValidator.test.ts`      | Test of the image URL validation               |                                                                                                                                                                                     |
+| `TextLengthChecker.test.ts`      | Test of the length feedback for texts          | - Tests the boundaries for too short/ok/too long.                                                                                                                                   |
+| `TextWordOccursChecker.test.ts`  | Test of the page title check in the H1 heading | - Tests never, once and more than once, ignoring case.                                                                                                                              |
+
+Tests of the user interface are done manually and are described in the test report.
 
 ### Results
 
@@ -102,10 +123,10 @@ web-content-optimizer
 ├─ components                         # UI components
 ├─ controllers                        # Handles HTTP requests into service calls
 ├─ domain                             # Domain types, rules & errors
+├─ lib                                # Client-side helpers
 ├─ services                           # App logic using the modules
 ├─ tests                              # Vitest tests
 ├─ public                             # Public resources (images etc)
-├─ services                           # App logic using the modules
 ├─ package.json                       # Scripts & dependencies
 ├─ tsconfig.json                      # TypeScript config (strict mode)
 ├─ vitest.config.mts                  # Vitest config
