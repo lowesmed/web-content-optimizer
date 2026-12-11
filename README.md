@@ -6,6 +6,15 @@ Optimize images and text for many different web use cases. Web Content Optimizer
 
 Web Content Optimizer makes it easy for you to turn images and text into web-ready versions using recommendations for file size and character count.
 
+### Vision
+Web servers are filled to the brim with large, high-resolution images that slows down the page and most people doesn't even know why. Also web sepcific texts like meta titles, meta descriptions and headings are often too short, too long or poorly matched to the page they describe. Web Content Optimizer aims to be a quick and simple fix of both.
+
+The vision is a small, focused tool where anyone building or maintaining a website can prepare images and text for the web in a few seconds without needing to know the technical details of image compression or the rules of thumb for SEO text lengths. A user only need to provide a URL to a JPEG image and click one button to get a compressed version with web optimized maximum file size or even multiple variants optimized for different screen sizes.
+
+For text, the user gets immediate feedback on whether a meta title, meta description or H1 heading is too short, fine or too long, and whether the page title appears in the heading (which it should).
+
+The tool is designed to stay simple and easy to extend in the future. It keeps the image and text logic separate from the user interface, so new content types and checks, such as more image formats or more text rules, can be added without rewriting the existing code. In the long run, the goal is to be a single place for making web content lighter, faster and better suited to its purpose.
+
 ### User Requirements
 
 #### Images
